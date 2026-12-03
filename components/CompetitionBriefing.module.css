@@ -1,0 +1,197 @@
+.scene {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  margin-inline: calc(-1 * clamp(18px, 2.7vw, 34px));
+  padding-bottom: clamp(2rem, 8vh, 6rem);
+  color: #fff1e9;
+  background: #211725;
+}
+
+.backdrop {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.backdrop img, .shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.backdrop img {
+  object-fit: cover;
+  object-position: 48% 52%;
+  transform: scale(1.04);
+}
+
+.shade {
+  background: #211326;
+  opacity: 0.39;
+}
+
+.lead {
+  display: flex;
+  align-items: end;
+  min-height: 100svh;
+  padding: 1.25rem clamp(1rem, 5vw, 5rem);
+}
+
+.lead p {
+  color: #fff3eb;
+  background: #251728ed;
+  border: 1px solid #fff1e95c;
+  padding: 0.65rem 0.85rem;
+  font: 700 0.71rem/1.4 ui-monospace, monospace;
+  letter-spacing: 0.13em;
+}
+
+.lead span { color: #e7a786; }
+
+.folder {
+  position: relative;
+  max-width: 55rem;
+  margin-inline: auto;
+  width: 91%;
+  padding: 0.56rem 0.72rem 0.95rem;
+  border: 1px solid #765044;
+  border-radius: 4px 7px 7px 4px;
+  background: linear-gradient(90deg, #936448, #b68660 9%, #9d6d50);
+  box-shadow: 0 1.5rem 4rem #190f16c8, 0 0.35rem 0 #543c37;
+  perspective: 1400px;
+}
+
+.folder::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem 9% auto auto;
+  width: min(28%, 9rem);
+  height: 0.8rem;
+  border: 1px solid #936448;
+  border-bottom: 0;
+  border-radius: 5px 10px 0 0;
+  background: #bd916b;
+}
+
+.paper {
+  position: relative;
+  color: #342333;
+  padding: clamp(1.15rem, 4vw, 3.35rem);
+  border: 1px solid #916c596b;
+  background:
+    repeating-linear-gradient(0deg, #68432b09 0 1px, transparent 1px 5px),
+    linear-gradient(105deg, #ebceb0, #f7e6cf 15%, #f0dac0 100%);
+  box-shadow: -2px 3px #dcc0a6, 1px 6px #c6a187, 2px 8px #ac846d;
+}
+
+.paper::before {
+  content: "";
+  position: absolute;
+  top: -0.48rem;
+  right: clamp(1rem, 7vw, 3.85rem);
+  width: 0.6rem;
+  height: 1.55rem;
+  border: 1px solid #765b58;
+  border-radius: 0.3rem;
+  box-shadow: 1px 1px 1px #39262250;
+  pointer-events: none;
+}
+
+.title { border-bottom: 1px solid #a47b70; padding-bottom: 1.15rem; }
+.title > span {
+  color: #713944;
+  font: 750 0.75rem/1.4 ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.title h2 {
+  color: #322030;
+  font-size: clamp(2rem, 4.3vw, 4.25rem);
+  line-height: 0.98;
+  margin: 0.45rem 0 0;
+  max-width: 18ch;
+}
+.entries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem clamp(1.5rem, 4vw, 3rem);
+  padding-block: 1.4rem;
+}
+.entry { min-width: 0; }
+.entry:nth-child(n + 3) { border-top: 1px solid #a47b707a; padding-top: 1.05rem; }
+.entry h3 {
+  color: #432b3d;
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  line-height: 1.12;
+  margin-bottom: 0.4rem;
+}
+.entry p, .entry ol {
+  color: #382833;
+  font-size: 0.97rem;
+  line-height: 1.65;
+  max-width: 58ch;
+}
+.entry ol {
+  margin-top: 0.5rem;
+  padding-inline-start: 1.4rem;
+  list-style: decimal;
+}
+.entry li::marker { color: #713944; font-weight: 700; }
+
+.cover {
+  position: absolute;
+  inset: 0 0 auto;
+  min-height: 12rem;
+  height: min(100%, 25rem);
+  z-index: 2;
+  display: grid;
+  align-items: center;
+  padding: clamp(1.1rem, 5vw, 4.6rem);
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: top center;
+  border: 1px solid #d6af89;
+  border-radius: 4px 7px 7px 4px;
+  color: #402837;
+  background:
+    repeating-linear-gradient(126deg, #7043340c 0 1px, transparent 1px 5px),
+    linear-gradient(130deg, #d8af86, #c89a74 68%, #b58464);
+  box-shadow: inset 0 0 1.5rem #653e3440, 0 0.35rem 0 #805747, 0 1rem 1.8rem #20172259;
+}
+
+.cover > div {
+  border-left: 3px solid #8c4e4f;
+  padding-left: clamp(0.75rem, 3vw, 2rem);
+}
+.cover strong {
+  display: block;
+  margin-block: 0.2rem;
+  font: 800 clamp(1.6rem, 5.25vw, 5rem)/0.98 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+}
+.cover span {
+  font: 750 0.71rem/1.5 ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+
+@media (max-width: 640px) {
+  .backdrop img { object-position: 39% center; }
+  .entries { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .entry + .entry { border-top: 1px solid #a47b707a; padding-top: 1rem; }
+  .cover { height: min(100%, 19rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover { display: none; }
+  .backdrop { position: absolute; inset: 0 0 auto; margin: 0; }
+  .backdrop img { transform: none; }
+  .lead { min-height: 31svh; }
+}

@@ -1,0 +1,15 @@
+name = "dsc-email-scheduler"
+main = "src/index.ts"
+compatibility_date = "2024-10-01"
+
+# 5-minute Cron Trigger (Free Plan allows up to 3 triggers, running down to every 1 minute)
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Deployment secrets and environment bindings:
+# Store APP_BASE_URL and CRON_SECRET as deployment secrets/bindings in Cloudflare Dashboard
+# (Settings > Variables and Secrets) or via the Wrangler CLI:
+#   npx wrangler secret put APP_BASE_URL
+#   npx wrangler secret put CRON_SECRET
+#
+# For local testing, copy .dev.vars.example to .dev.vars (which is gitignored).

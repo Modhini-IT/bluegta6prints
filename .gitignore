@@ -42,3 +42,13 @@ yarn-error.log*
 # OS Files
 .DS_Store
 Thumbs.db
+
+# Local preview outputs
+/.preview/
+/.next-cinematic-dev/
+/.next-cinematic-scroll/
+/_tmp/
+/_logs/
+/_npm-cache/
+/_localdata/
+/video-tools/node_modules/

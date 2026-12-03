@@ -1,0 +1,5 @@
+/* Preserve the existing intro handoff offset after removing the header.
+   The intro owns this variable and class; other routes are unaffected. */
+:global(html.cinematic-active) .content {
+  margin-top: calc(-1 * var(--cinematic-height, 100svh));
+}

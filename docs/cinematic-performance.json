@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-23",
+  "preview": "http://127.0.0.1:3002/?intro=1",
+  "environment": "Headless installed Windows Chrome; desktop 1440x900 and phone-sized 390x844 viewport. No physical phone test.",
+  "diagnosis": [
+    "4K H.264 with approximately five-second GOP causes expensive random-access decoding.",
+    "Previous renderer uploaded the video to a WebGL texture and could redraw from both seeked and video-frame callbacks.",
+    "One ScrollTrigger found; no React state updates during scroll; no JavaScript long tasks in measured runs."
+  ],
+  "changes": [
+    "components/IntroExperience.tsx: native video presentation, no active WebGL allocation, source-frame-aligned one-at-a-time seeking, requestVideoFrameCallback synchronization, 120 ms scrub, deduplicated exit styles and resize writes.",
+    "app/api/cinematic-master/route.ts: select the optimized asset.",
+    "public/videos/BLUEPRINTS27_1080p_seek.mp4: 1920x1080 H.264 CRF16, 6-frame GOP, no B frames, fast-start; original full sequence and audio retained."
+  ],
+  "source": {
+    "ssimAgainstDownsampledApprovedMaster": 0.993696,
+    "frames": 358,
+    "fps": 24,
+    "optimizedBytes": 36201577,
+    "originalBytes": 55993454,
+    "sourceChoice": "Approved clean 4K export used for derivative because older 1080p file has a visible corner mark.",
+    "colourMetadata": "smpte170m matrix, bt709 primaries, iec61966-2-1 transfer, limited range; no grading applied",
+    "originalSHA256": "DF6340DB18B6E41A413FDD632F5F1B17F40078A317967B3CA141379A22F551F1"
+  },
+  "assetComparison": {
+    "BLUEPRINTS27_4K_clean_corner.mp4": {
+      "count": 50,
+      "mean": 700.0580000007153,
+      "p95": 1391.300000011921,
+      "max": 1532
+    },
+    "BLUEPRINTS27_1080p_seek.mp4": {
+      "count": 50,
+      "mean": 36.11200000047684,
+      "p95": 65.30000001192093,
+      "max": 72.2999999821186
+    }
+  },
+  "originalScroll": {
+    "frames": {
+      "count": 579,
+      "mean": 18.043177892949707,
+      "p95": 17.100000000000364,
+      "max": 83.40000000000055
+    },
+    "seeks": {
+      "count": 34,
+      "mean": 282.43823529429295,
+      "p95": 650.6999999880791,
+      "max": 801.5
+    },
+    "longTasks": [],
+    "presented": 34,
+    "errors": []
+  },
+  "optimizedDesktop": {
+    "frames": {
+      "count": 640,
+      "mean": 16.661718749962745,
+      "p95": 16.900000000001455,
+      "max": 18
+    },
+    "seeks": {
+      "count": 252,
+      "mean": 14.494841268729596,
+      "p95": 34.29999998211861,
+      "max": 119.90000000596046
+    },
+    "longTasks": [],
+    "presented": 252,
+    "errors": []
+  },
+  "optimizedPhoneViewport": {
+    "frames": {
+      "count": 621,
+      "mean": 16.70499194847021,
+      "p95": 16.800000000000182,
+      "max": 49.899999999999636
+    },
+    "seeks": {
+      "count": 257,
+      "mean": 10.475875486311745,
+      "p95": 23.600000023841858,
+      "max": 111.40000000596046
+    },
+    "longTasks": [],
+    "presented": 257,
+    "errors": []
+  },
+  "homepageWheel": {
+    "mean": 16.604504504477656,
+    "max": 16.900000000000546,
+    "scrollY": 14140,
+    "videoPaused": true
+  },
+  "checks": [
+    "TypeScript passed.",
+    "Forward and reverse target times passed; stopped video holds; final frame at 14.875s.",
+    "One pin instance; reduced motion has zero pins.",
+    "Screenshots inspected at logo hold, mid-handoff and homepage.",
+    "HTTP 200 video, HTTP 206 tail range; 1024 bytes verified.",
+    "No page errors in desktop or phone-viewport scroll runs."
+  ],
+  "limits": [
+    "Frame metrics are requestAnimationFrame intervals, not guaranteed GPU rendering times or 60 fps video. Source remains 24 fps.",
+    "Headless browser measurements vary with hardware/load.",
+    "Existing portrait crop clips embedded logo; appearance intentionally preserved.",
+    "Lossy 1080p derivative is visually close, not pixel-identical to the 4K upscale."
+  ]
+}
